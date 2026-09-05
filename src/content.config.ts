@@ -14,6 +14,7 @@ const songs = defineCollection({
     tempo: z.number().int().positive().optional(),
     time: z.string().optional(),
     duration: z.string().optional(),
+    youtube: z.string().optional(),
   }),
 });
 

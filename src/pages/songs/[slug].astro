@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SongToolbar from '../../components/SongToolbar.astro';
 import SongSheet from '../../components/SongSheet.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
 import { parseSheet } from '../../lib/parseSheet';
 import { href } from '../../lib/paths';
 
@@ -18,7 +19,7 @@ export async function getStaticPaths() {
 }
 
 const { song, slug } = Astro.props;
-const { title, artist, key, capo = 0, tempo, time, duration } = song.data;
+const { title, artist, key, capo = 0, tempo, time, duration, youtube } = song.data;
 const body = song.body ?? '';
 const sections = parseSheet(body);
 ---
@@ -71,9 +72,11 @@ const sections = parseSheet(body);
     </div>
 
     <!-- Sticky Toolbar -->
-    <SongToolbar originalKey={key} capo={capo} />
+    <SongToolbar originalKey={key} capo={capo} hasYoutube={!!youtube} />
 
     <div class="container sheet-wrapper-container">
+      {youtube && <YouTubeEmbed youtubeUrl={youtube} songTitle={`${title} — ${artist}`} />}
+
       <SongSheet
         sections={sections}
         originalKey={key}
