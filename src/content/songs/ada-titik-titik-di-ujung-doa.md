@@ -1,80 +1,83 @@
 ---
 title: Ada Titik-Titik di Ujung Doa
 artist: Sal Priadi
-key: "C"
+key: "Bb"
 capo: 3
 tempo: 80
-time: "4/4"
+time: "6/8"
 duration: "3:30"
 ---
 
-[Intro]
-C  Bm
-C  Bm
+[Chorus]
+            Ebmaj7         Dm7
+ Ada titik-titik di ujung doa
+         Ebmaj7                               Dm7
+ Doa keselamatan penutup malam yang harus diisi nama
+         Ebmaj7         Dm7
+ Maka kuisi dengan namamu
+         Ebmaj7                             Dm7
+ Nama lengkapmu, hurufnya kuhias berjuta warna
 
 [Verse 1]
-C
-Ada titik-titik di ujung doa
-C
-Doa keselamatan penutup malam
-Bm
-Yang harus diisi nama
-C
-Maka kuisi dengan namamu
-C
-Nama lengkapmu hurufnya kuhias
-Bm
-Berjuta warna
-Am
-Sebisanya aku gambarkan juga
-Bm
-Bunga-bunga
-Am                                    D
-Lengkap dengan kupu-kupu terbang di sekitarnya
+       Cm7                            Dm7
+ Sebisanya aku gambarkan juga bunga-bunga
+        Cm7                                  Eb
+ Lengkap dengan kupu-kupu terbang di sekitarnya
+
+       Ebmaj7            Dm7
+ Aku mencoba gambarkan juga
+          Ebmaj7                        Dm7
+ Bentuk wajahmu meski yang kuingat matamu saja
+           Cm7                              Dm7
+ Kalau jelek, kamu jelas gak boleh marah-marah
+           Cm7                          Eb     F
+ Kapan terakhir bertemu, bahkan ku sudah lupa
 
 [Chorus]
-G          Bm
-Ada titik-titik di ujung
-F          E
-Doa-doa keselamatan penutup malam
-Am        Bm
-Kuisi dengan namamu
-C          Bm
-Kucoba memaafkanmu selalu
-Am         D
-Kalau di situ ada salahku
-D
-Maafkanku juga
+ Bb              Dm7           Abmaj7          G
+ Ada titik-titik di ujung doa-doa keselamatan penutup malam
+     Cm7          Dm7
+ Kuisi dengan namamu
+     Ebmaj7             Dm7
+ Kucoba memaafkanmu selalu
+      Cm7                                 F
+ Kalau di situ ada salahku, maafkanku juga
+
+[Solo Guitar]
+Bb  Ebmaj7  Dm7  Ebmaj7  Dm7  Cm  Cm7  Eb  F
 
 [Verse 2]
-C
-Kusertakan juga doa panjang umur
-C
-Kesehatan dan rezeki melimpah
-Bm
-Untuk seluruh keluargamu
-Am
-Agar senyum di wajahmu
-Bm
-Tetap merekah indah
-Am                         D
-Dan damai menyelimuti tidurmu
+Ebmaj7                  Dm7
+ Kini rasanya sulit sekali
+        Ebmaj7                             Dm7
+ Ingat hatiku dihancurkan jadi berkeping-keping
+     Cm7                       Dm7
+ Kali ini aku coba merakitnya lagi
+      Cm7                               F  Bb  Eb  F
+ Meski kalau diamati agak aneh bentuknya
 
 [Chorus]
-G          Bm
-Ada titik-titik di ujung
-F          E
-Doa-doa keselamatan penutup malam
-Am        Bm
-Kuisi dengan namamu
-C          Bm
-Kucoba memaafkanmu selalu
-Am         D
-Kalau di situ ada salahku
-D
-Maafkanku juga
+ Bb              Dm7           Abmaj7          G
+ Ada titik-titik di ujung doa-doa keselamatan penutup malam
+     Cm7          Dm7
+ Kuisi dengan namamu
+     Ebmaj7             Dm7
+ Kucoba memaafkanmu selalu
+      Cm7                                 F
+ Kalau di situ ada salahku, maafkanku juga
+
+[Chorus]
+ Bb              Dm7           Abmaj7          G
+ Ada titik-titik di ujung doa-doa keselamatan penutup malam
+     Cm7          Dm7
+ Kuisi dengan namamu
+     Ebmaj7             Dm7
+ Kucoba memaafkanmu selalu
+            Cm7                    Bb       F  Gm  Eb  F
+ Terselipkah aku di sana?, Di doa-doamu juga
 
 [Outro]
-C  Bm
-C  Bm
-C
+            N.C
+ Di manapun kau kini berada
+              Ebmaj7
+ Ada titik-titik

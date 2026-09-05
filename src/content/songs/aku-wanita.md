@@ -9,75 +9,91 @@ duration: "4:00"
 ---
 
 [Intro]
-Gmaj7  Em7  F#m7  Bm7
-Gmaj7  Em7  F#m7  Bm7
+Gmaj7 Em7 F#m7 Bm7
+Gmaj7 Em7 F#m7 Bm7
 
-[Verse 1]
-Gmaj7          Em7
-Rasa asmara bergolak di dalam dada
-F#m7           Bm7
-Membakar gejolak jiwa
-Gmaj7          Em7
-Hasrat mengalir menembus relung sanubari
-F#m7           Bm7
-Membawa pesona cinta
-
-[Verse 2]
-Gmaj7          Em7
-Kala senyummu menatap lembut manja
-F#m7           Bm7
-Hanyutkan segala ragu
-Gmaj7          Em7
-Tiap detikku bernafaskan bayangmu
-F#m7           Bm7
-Mengharap hadirnya dirimu
+[Verse]
+Gmaj7   Em7        F#m7     Bm7
+   Selalu ingin bersama dekat dengan dia
+Gmaj7   Em7        F#m7     Bm7
+   Dan  menghabiskan waktuku tanpa tersisa
+Gmaj7
+Em7         F#m7        Bm7
+    Berharap  dia t'rus temani aku
+Gmaj7
+Em7            F#m7   Bm7
+    Hingga buat diriku tersadar
 
 [Chorus]
-Gmaj7          Em7
+Dmaj7    F#7     Bm7             Am7 D7
 Aku wanita yang sedang jatuh cinta
-F#m7           Bm7
-Ingin melangkah bersama
-Gmaj7          Em7
-Aku wanita yang butuh kepastian
-F#m7           Bm7
-Bawa diriku ke nirwana
+Gmaj7        F#m7             Em7           A7
+Ingin  membawanya s'lalu kedalam hidupku selamanya
+Dmaj7    F#7     Bm7             Am7 D7
+Aku  wanita yang sedang jatuh cinta
+Gmaj7        F#m7     E7          A7
+Kuharap dia merasa yang aku rasa
 
-[Verse 3]
-Gmaj7          Em7
-Tiada lagi yang mampu memisahkan
-F#m7           Bm7
-Dua hati yang telah terpadu
-Gmaj7          Em7
-Kupasrahkan seluruh rasa rinduku
-F#m7           Bm7
-Dalam dekapan hangatmu
+[Intro]
+Gmaj7 Em7 F#m7 Bm7
+Gmaj7 Em7 F#m7 Bm7
+
+[Verse]
+Gmaj7             Em7         F#m7            Bm7
+Kegelisahan  datang tak menentu kala rasa itu ada
+Gmaj7             Em7         F#m7            Bm7
+Kegundahanpun melanda kala dia ada ataupun tiada
+Gmaj7 Em7         F#m7      Bm7
+Inginku tampak sempurna tanpa ada cela
+Gmaj7  Em7     F#m7            Bm7
+Dihadapan dirinya.. oh.. yang kupuja
 
 [Chorus]
-Gmaj7          Em7
+Dmaj7    F#7     Bm7             Am7 D7
 Aku wanita yang sedang jatuh cinta
-F#m7           Bm7
-Ingin melangkah bersama
-Gmaj7          Em7
-Aku wanita yang butuh kepastian
-F#m7           Bm7
-Bawa diriku ke nirwana
+Gmaj7        F#m7             Em7           A7
+Ingin  membawanya s'lalu kedalam hidupku selamanya
+Dmaj7    F#7     Bm7             Am7 D7
+Aku  wanita yang sedang jatuh cinta
+Gmaj7        F#m7     E7          A7
+Kuharap dia merasa yang aku rasa
 
-[Bridge]
-Em7            F#m7
-Biarkan cinta ini mengalir apa adanya
-Gmaj7          A
-Menuju muara bahagia
+[Intro]
+Gmaj7 Em7 F#m7 Bm7
+Gmaj7 Em7 F#m7 Bm7
+
+[Verse]
+Gmaj7   Em7        F#m7     Bm7
+   Selalu ingin bersama dekat dengan dia
+Gmaj7   Em7        F#m7     Bm7
+   Dan  menghabiskan waktuku tanpa tersisa
+Gmaj7
+Em7         F#m7        Bm7
+    Berharap  dia t'rus temani aku
+Gmaj7
+Em7            F#m7   Bm7
+    Hingga buat diriku tersadar
 
 [Chorus]
-Gmaj7          Em7
+Dmaj7    F#7     Bm7             Am7 D7
 Aku wanita yang sedang jatuh cinta
-F#m7           Bm7
-Ingin melangkah bersama
-Gmaj7          Em7
-Aku wanita yang butuh kepastian
-F#m7           Bm7
-Bawa diriku ke nirwana
+Gmaj7        F#m7             Em7           A7
+Ingin  membawanya s'lalu kedalam hidupku selamanya
+Dmaj7    F#7     Bm7             Am7 D7
+Aku  wanita yang sedang jatuh cinta
+Gmaj7        F#m7     E7          A7
+Kuharap dia merasa yang aku rasa
 
-[Outro]
-Gmaj7  Em7  F#m7  Bm7
-Gmaj7  Em7  F#m7  Bm7
+[Chorus]
+Dmaj7    F#7     Bm7             Am7 D7
+Aku wanita yang sedang jatuh cinta
+Gmaj7        F#m7             Em7           A7
+Ingin  membawanya s'lalu kedalam hidupku selamanya
+Dmaj7    F#7     Bm7             Am7 D7
+Aku  wanita yang sedang jatuh cinta
+Gmaj7        F#m7     E7          A7
+Kuharap dia merasa yang aku rasa
+Gmaj7        F#m7     E7          A7
+Kuharap dia merasa yang aku rasa
+Gmaj7        F#m7     E7          A7
+Kuharap dia merasa yang aku rasa

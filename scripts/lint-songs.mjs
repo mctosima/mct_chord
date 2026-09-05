@@ -22,10 +22,14 @@ const STANDARD_SECTIONS = new Set([
   'pre-chorus',
   'pre-chorus 1',
   'pre-chorus 2',
+  'pre chorus',
+  'pre chorus 1',
+  'pre chorus 2',
   'bridge',
   'bridge 1',
   'bridge 2',
   'outro',
+  'outro/solo',
   'interlude',
   'reff',
   'refrain',
@@ -33,7 +37,12 @@ const STANDARD_SECTIONS = new Set([
   'tag',
   'hook',
   'solo',
+  'solo guitar',
+  'guitar solo',
   'instrumental',
+  'instrumental break',
+  'piano run/single notes',
+  'organ and piano',
 ]);
 
 const AMBIGUOUS_WORDS = new Set(['a', 'am', 'be', 'do', 'in', 'is', 'it', 'me', 'to', 'so']);

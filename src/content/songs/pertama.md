@@ -9,88 +9,160 @@ duration: "4:30"
 ---
 
 [Intro]
-G  A  D  Em
-G  A  Bm
+G A D Em
+G A Bm
 
-[Verse 1]
-C          D
-Pertama kurasakan getaran
-G         Em    Am
+
+[Verse]
+G      A
+Pertama, kurasakan getaran
+D        Em
 Yang kerap goyahkan rasa
-C          D
+G     A
 Serasa ada sentuhan baru
-Em         C
+Bm            G
 Sinari hari-hariku
 
-[Verse 2]
-C          D
-Pertama diriku pun tergoda
-G         Em    Am
+G      A
+Pertama, dirikupun tergoda
+D           Em
 Kilaunya matamu
-C          D
+G      A
 Runtuhkan angkuhnya dinding hati
-Em         C       Am    D
-Koyakkan batas sepiku dinginku
+Bm                G      Em     Gdim
+Koyakkan batas sepiku....dinginku
+
 
 [Chorus]
-G     Em     Am
+D             Bm             Em
 Pertama untukku dan tak kulupa
-D      Em      C
+A      A#dim  Bm       G
 Diriku terjerat cintamu
-G                   D
+D               A
 Dan aku tak ingin lepas
-G     Em     Am
+
+D          Bm          Em
 Larutkan aku dalam nyata
-D      Em
+A      A#dim  Bm       G
 Riak belaimu yang akan
-C               G
+D               A
 Temani setiamu padaku
 
-[Verse 3]
-C          D
-Pertama diriku pun terbuka
-G         Em    Am
-Menerima kasihmu
-C          D
-Terhapus sudah bayang masa lalu
-Em         C       Am    D
-Kini ku melangkah bersamamu
+
+[Interlude]
+G A D Em
+G A Bm
+
+
+[Verse]
+G      A
+Pertama, kurasakan getaran
+D        Em
+Yang kerap goyahkan rasa
+G     A
+Serasa ada sentuhan baru
+Bm            G
+Sinari hari-hariku
+
+G      A
+Pertama, dirikupun tergoda
+D           Em
+Kilaunya matamu
+G      A
+Runtuhkan angkuhnya dinding hati
+Bm                G      Em     Gdim
+Koyakkan batas sepiku....dinginku
+
 
 [Chorus]
-G     Em     Am
+D             Bm             Em
 Pertama untukku dan tak kulupa
-D      Em      C
+A      A#dim  Bm       G
 Diriku terjerat cintamu
-G                   D
+D               A
 Dan aku tak ingin lepas
-G     Em     Am
+
+D          Bm          Em
 Larutkan aku dalam nyata
-D      Em
+A      A#dim  Bm       G
 Riak belaimu yang akan
-C               G
+D               A
 Temani setiamu padaku
+
 
 [Bridge]
-F               C
-Biarkan cinta kita bersemi
-Am              D
-Tanpa ada ragu di hati
+G Bm
+
+G        A           A#dim
+Kurasa...sentuhan...getaran...
+                Bm
+(oh, yang pertama)
+Em      A       A#dim
+Dalam...peluk...cinta
+
+
+[Verse]
+G      A                   D   Em
+Pertama, kurasakan getaran
+G     A                    Bm   G
+Serasa ada sentuhan baru
+
+G      A                   D   Em
+Pertama, kurasakan getaran
+G     A                    Bm   G
+Serasa ada sentuhan baru
+
+G      A                   D   Em
+Pertama, kurasakan getaran
+G     A                    Bm   G
+Serasa ada sentuhan baru
+
+Em Gdim
+
 
 [Chorus]
-G     Em     Am
+D             Bm             Em
 Pertama untukku dan tak kulupa
-D      Em      C
+A      A#dim  Bm       G
 Diriku terjerat cintamu
-G                   D
+D               A
 Dan aku tak ingin lepas
-G     Em     Am
+
+D          Bm          Em
 Larutkan aku dalam nyata
-D      Em
+A      A#dim  Bm       G
 Riak belaimu yang akan
-C               G
+D               A
 Temani setiamu padaku
 
-[Outro]
-G  A  D  Em
-G  A  Bm
-G
+
+[Chorus]
+D             Bm             Em
+Pertama untukku dan tak kulupa
+A      A#dim  Bm       G
+Diriku terjerat cintamu
+D               A
+Dan aku tak ingin lepas
+
+D          Bm          Em
+Larutkan aku dalam nyata
+A      A#dim  Bm       G
+Riak belaimu yang akan
+D               A
+Temani setiamu padaku
+
+
+[Chorus]
+D             Bm             Em
+Pertama untukku dan tak kulupa
+A      A#dim  Bm       G
+Diriku terjerat cintamu
+D               A
+Dan aku tak ingin lepas
+
+D          Bm          Em
+Larutkan aku dalam nyata
+A      A#dim  Bm       G
+Riak belaimu yang akan
+D               A
+Temani setiamu padaku
