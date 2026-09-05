@@ -1,0 +1,59 @@
+{
+  "Song Template": {
+    "prefix": "song",
+    "body": [
+      "---",
+      "title: ${1:Judul Lagu}",
+      "artist: ${2:Nama Artis}",
+      "key: \"${3:G}\"",
+      "capo: ${4:0}",
+      "tempo: ${5:72}",
+      "time: \"${6:4/4}\"",
+      "duration: \"${7:4:00}\"",
+      "---",
+      "",
+      "[Intro]",
+      "${8:G  D  Em  C}",
+      "",
+      "[Verse 1]",
+      "${9:G              D}",
+      "${10:How I long to breathe the air}",
+      "",
+      "[Chorus]",
+      "${11:G           D}",
+      "${12:Hallelujah, hallelujah}"
+    ],
+    "description": "Template lengkap lagu MCT Chord"
+  },
+  "Verse Section": {
+    "prefix": "verse",
+    "body": [
+      "[Verse ${1:1}]",
+      "${2:G              D}",
+      "${3:Lirik baris pertama}",
+      "${4:     Em            C}",
+      "${5:Lirik baris kedua}"
+    ],
+    "description": "Bagian verse lagu"
+  },
+  "Chorus Section": {
+    "prefix": "chorus",
+    "body": [
+      "[Chorus]",
+      "${1:G           D}",
+      "${2:Lirik refrein baris satu}",
+      "${3:Em          C}",
+      "${4:Lirik refrein baris dua}"
+    ],
+    "description": "Bagian chorus lagu"
+  },
+  "Bridge Section": {
+    "prefix": "bridge",
+    "body": [
+      "[Bridge]",
+      "${1:C           D}",
+      "${2:Lirik bridge baris satu}"
+    ],
+    "description": "Bagian bridge lagu"
+  }
+}

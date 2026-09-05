@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import { href } from '../lib/paths';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = 'MCT Chord', description = 'Situs penampil chord lagu statis' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title === 'MCT Chord' ? title : `${title} — MCT Chord`}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-container">
+        <a href={href('/')} class="logo">
+          <span class="logo-badge">MCT</span>
+          <span class="logo-text">Chord</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-container">
+        <p>MCT Chord — Penampil chord statis & git-native</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    background-color: var(--color-canvas);
+    border-bottom: 1px solid rgba(14, 15, 12, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--color-ink);
+  }
+
+  .logo-badge {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 0.8rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    letter-spacing: 0.5px;
+  }
+
+  .logo-text {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  .site-main {
+    flex: 1;
+  }
+
+  .site-footer {
+    background-color: var(--color-ink);
+    color: var(--color-canvas-soft);
+    padding: var(--spacing-xl) 0;
+    margin-top: auto;
+    font-size: 0.875rem;
+  }
+
+  .footer-container {
+    text-align: center;
+    opacity: 0.8;
+  }
+</style>

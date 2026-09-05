@@ -1,0 +1,27 @@
+{
+  "name": "mct_chord",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint:songs": "node scripts/lint-songs.mjs",
+    "publish": "node scripts/lint-songs.mjs && astro build && git add -A && git commit -m \"$npm_config_m\" && git push"
+  },
+  "dependencies": {
+    "astro": "^7.3.1",
+    "jspdf": "^4.2.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.0"
+  }
+}

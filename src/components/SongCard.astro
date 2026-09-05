@@ -1,0 +1,119 @@
+---
+import { href } from '../lib/paths';
+
+interface Props {
+  title: string;
+  artist: string;
+  originalKey: string;
+  capo?: number;
+  tempo?: number;
+  slug: string;
+}
+
+const { title, artist, originalKey, capo = 0, tempo, slug } = Astro.props;
+---
+
+<li
+  class="song-card-item"
+  data-title={title.toLowerCase()}
+  data-artist={artist.toLowerCase()}
+  data-key={originalKey}
+>
+  <a href={href(`/songs/${slug}`)} class="song-card">
+    <div class="song-card-info">
+      <h2 class="song-card-title">{title}</h2>
+      <p class="song-card-artist">{artist}</p>
+    </div>
+
+    <div class="song-card-badges">
+      <span class="badge-key">Key {originalKey}</span>
+      {capo > 0 && <span class="badge-capo">Capo {capo}</span>}
+      {tempo && <span class="badge-tempo">{tempo} BPM</span>}
+    </div>
+  </a>
+</li>
+
+<style>
+  .song-card-item {
+    list-style: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .song-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    background-color: var(--color-canvas);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border: 1px solid rgba(14, 15, 12, 0.06);
+    box-shadow: 0 1px 4px rgba(14, 15, 12, 0.03);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    height: 100%;
+  }
+
+  .song-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(14, 15, 12, 0.08);
+    border-color: rgba(14, 15, 12, 0.15);
+  }
+
+  .song-card-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .song-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: 2px;
+    letter-spacing: -0.3px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .song-card-artist {
+    font-size: 0.9rem;
+    color: var(--color-body);
+  }
+
+  .song-card-badges {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    flex-shrink: 0;
+  }
+
+  .badge-key {
+    background-color: var(--color-primary-pale);
+    color: var(--color-positive-deep);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+
+  .badge-capo,
+  .badge-tempo {
+    background-color: var(--color-canvas-soft);
+    color: var(--color-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 600px) {
+    .song-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-md) var(--spacing-lg);
+    }
+  }
+</style>

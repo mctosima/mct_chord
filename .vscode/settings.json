@@ -1,0 +1,10 @@
+{
+  "editor.fontFamily": "JetBrains Mono, Menlo, monospace",
+  "[markdown]": {
+    "editor.formatOnSave": false,
+    "editor.defaultFormatter": null,
+    "editor.wordWrap": "off",
+    "editor.renderWhitespace": "boundary"
+  },
+  "files.trimTrailingWhitespace": false
+}

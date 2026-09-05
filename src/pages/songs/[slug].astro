@@ -1,0 +1,165 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SongToolbar from '../../components/SongToolbar.astro';
+import SongSheet from '../../components/SongSheet.astro';
+import { parseSheet } from '../../lib/parseSheet';
+import { href } from '../../lib/paths';
+
+export async function getStaticPaths() {
+  const songs = await getCollection('songs');
+  return songs.map((song) => {
+    const slug = song.id.replace(/\.md$/, '');
+    return {
+      params: { slug },
+      props: { song, slug },
+    };
+  });
+}
+
+const { song, slug } = Astro.props;
+const { title, artist, key, capo = 0, tempo, time, duration } = song.data;
+const body = song.body ?? '';
+const sections = parseSheet(body);
+---
+
+<Base title={`${title} — ${artist}`} description={`Chord lagu ${title} oleh ${artist}`}>
+  <script is:inline slot="head">
+    (function () {
+      try {
+        var fs = localStorage.getItem('mct-font-size');
+        if (fs) {
+          document.documentElement.style.setProperty('--sheet-font-size', fs + 'px');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <div class="song-page">
+    <div class="container">
+      <nav class="back-nav">
+        <a href={href('/')} class="btn-back">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Daftar Lagu
+        </a>
+      </nav>
+
+      <header class="song-header">
+        <h1 class="song-title">{title}</h1>
+        <p class="song-artist">{artist}</p>
+
+        <div class="meta-pills">
+          <span class="meta-pill meta-pill--primary">Nada Dasar: {key}</span>
+          {capo > 0 && <span class="meta-pill">Capo: {capo}</span>}
+          {tempo && <span class="meta-pill">Tempo: {tempo} BPM</span>}
+          {time && <span class="meta-pill">Birama: {time}</span>}
+          {duration && <span class="meta-pill">Durasi: {duration}</span>}
+        </div>
+      </header>
+    </div>
+
+    <!-- Sticky Toolbar -->
+    <SongToolbar originalKey={key} capo={capo} />
+
+    <div class="container sheet-wrapper-container">
+      <SongSheet
+        sections={sections}
+        originalKey={key}
+        title={title}
+        artist={artist}
+        capo={capo}
+        tempo={tempo}
+        time={time}
+        slug={slug}
+      />
+    </div>
+  </div>
+
+  <script src="../../scripts/viewer.ts"></script>
+</Base>
+
+<style>
+  .song-page {
+    padding-top: var(--spacing-md);
+    padding-bottom: var(--spacing-3xl);
+  }
+
+  .back-nav {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-body);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    transition: color 0.15s ease;
+  }
+
+  .btn-back:hover {
+    color: var(--color-ink);
+  }
+
+  .song-header {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .song-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--color-ink);
+    letter-spacing: -1px;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .song-artist {
+    font-size: 1.25rem;
+    color: var(--color-body);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+  }
+
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-canvas);
+    border: 1px solid rgba(14, 15, 12, 0.08);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-body);
+  }
+
+  .meta-pill--primary {
+    background-color: var(--color-primary-pale);
+    color: var(--color-positive-deep);
+    border-color: transparent;
+  }
+
+  .sheet-wrapper-container {
+    padding-bottom: var(--spacing-3xl);
+  }
+</style>

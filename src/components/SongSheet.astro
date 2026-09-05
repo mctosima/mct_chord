@@ -1,0 +1,207 @@
+---
+import type { Section } from '../lib/parseSheet';
+
+interface Props {
+  sections: Section[];
+  originalKey: string;
+  title?: string;
+  artist?: string;
+  capo?: number;
+  tempo?: number;
+  time?: string;
+  slug?: string;
+}
+
+const {
+  sections,
+  originalKey,
+  title = '',
+  artist = '',
+  capo = 0,
+  tempo,
+  time,
+  slug = '',
+} = Astro.props;
+---
+
+<div class="sheet-card" id="sheet-wrapper">
+  <div
+    class="sheet-container"
+    id="chord-sheet"
+    data-original-key={originalKey}
+    data-title={title}
+    data-artist={artist}
+    data-capo={capo}
+    data-tempo={tempo ?? ''}
+    data-time={time ?? ''}
+    data-slug={slug}
+  >
+    {sections.map((section) => (
+      <section class="sheet-section" data-section={section.name}>
+        {section.name && <div class="section-title">[{section.name}]</div>}
+        <div class="section-body">
+          {section.lines.map((line) => {
+            if (line.type === 'empty') {
+              return <div class="line line--empty" aria-hidden="true" />;
+            }
+
+            if (line.type === 'chords-only') {
+              return (
+                <div class="line line--chords-only">
+                  {line.pairs.map((pair) => (
+                    <>
+                      {pair.chord && (
+                        <span
+                          class="chord"
+                          data-pc={pair.chord.pc}
+                          data-suffix={pair.chord.suffix}
+                          data-bass-pc={pair.chord.bassPc ?? ''}
+                        >{pair.chord.raw}</span>
+                      )}
+                      {pair.text && <span class="sheet-space">{pair.text}</span>}
+                    </>
+                  ))}
+                </div>
+              );
+            }
+
+            if (line.type === 'lyric') {
+              return (
+                <div class="line line--lyric">
+                  <span class="lyric">{line.pairs[0]?.text}</span>
+                </div>
+              );
+            }
+
+            return (
+              <div class="line line--pairs">
+                {line.pairs.map((pair) => (
+                  <span class="pair">
+                    <span class="chord-slot">
+                      {pair.chord ? (
+                        <span
+                          class="chord"
+                          data-pc={pair.chord.pc}
+                          data-suffix={pair.chord.suffix}
+                          data-bass-pc={pair.chord.bassPc ?? ''}
+                        >{pair.chord.raw}</span>
+                      ) : pair.annotation ? (
+                        <span class="annotation">{pair.annotation}</span>
+                      ) : (
+                        '\u00A0'
+                      )}
+                    </span>
+                    <span class="lyric">{pair.text || '\u00A0'}</span>
+                  </span>
+                ))}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+</div>
+
+<style>
+  .sheet-card {
+    background-color: var(--color-canvas);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: 0 2px 8px rgba(14, 15, 12, 0.04);
+    border: 1px solid rgba(14, 15, 12, 0.06);
+    overflow-x: auto;
+  }
+
+  @media (min-width: 768px) {
+    .sheet-card {
+      padding: var(--spacing-2xl);
+    }
+  }
+
+  .sheet-container {
+    font-family: var(--font-mono);
+    font-size: var(--sheet-font-size, 16px);
+    line-height: 1.35;
+    color: var(--color-ink);
+  }
+
+  .sheet-section {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .sheet-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .section-title {
+    font-family: var(--font-sans);
+    font-size: 0.85em;
+    font-weight: 700;
+    color: var(--color-mute);
+    letter-spacing: 0.5px;
+    margin-bottom: var(--spacing-xs);
+    user-select: none;
+  }
+
+  .line {
+    white-space: pre;
+  }
+
+  .line--pairs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .line--chords-only {
+    display: block;
+    min-height: 1.35em;
+    margin-bottom: 2px;
+  }
+
+  .line--lyric {
+    display: block;
+    min-height: 1.35em;
+  }
+
+  .line--empty {
+    height: 1.25em;
+  }
+
+  .pair {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: bottom;
+    white-space: pre;
+  }
+
+  .chord-slot {
+    min-height: 1.3em;
+    line-height: 1.3;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .chord {
+    font-weight: 700;
+    color: var(--color-ink-deep);
+    user-select: text;
+  }
+
+  .annotation {
+    font-weight: 500;
+    color: var(--color-mute);
+  }
+
+  .lyric {
+    min-height: 1.3em;
+    line-height: 1.3;
+    color: var(--color-ink);
+    user-select: text;
+  }
+
+  .sheet-space {
+    white-space: pre;
+  }
+</style>

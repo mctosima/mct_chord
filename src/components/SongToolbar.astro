@@ -1,0 +1,284 @@
+---
+interface Props {
+  originalKey: string;
+  capo?: number;
+}
+
+const { originalKey, capo = 0 } = Astro.props;
+---
+
+<aside class="song-toolbar" aria-label="Alat bantu lagu">
+  <div class="container toolbar-container">
+    <!-- Transpose Group -->
+    <div class="toolbar-group">
+      <span class="group-label">Nada</span>
+      <div class="btn-group">
+        <button
+          id="btn-transpose-down"
+          class="btn-icon"
+          aria-label="Turunkan nada setengah"
+          title="Transpose -1"
+        >
+          −
+        </button>
+        <div id="transpose-label" class="key-indicator" aria-live="polite">
+          {originalKey}
+        </div>
+        <button
+          id="btn-transpose-up"
+          class="btn-icon"
+          aria-label="Naikkan nada setengah"
+          title="Transpose +1"
+        >
+          +
+        </button>
+      </div>
+      <button id="btn-transpose-reset" class="btn-ghost" title="Kembalikan nada asal">
+        Reset
+      </button>
+      {capo > 0 && <span class="capo-badge">Capo {capo}</span>}
+    </div>
+
+    <!-- Font Size Group -->
+    <div class="toolbar-group">
+      <span class="group-label">Huruf</span>
+      <div class="btn-group">
+        <button
+          id="btn-font-down"
+          class="btn-icon"
+          aria-label="Kecilkan ukuran teks"
+          title="Font -"
+        >
+          A−
+        </button>
+        <button
+          id="btn-font-up"
+          class="btn-icon"
+          aria-label="Besarkan ukuran teks"
+          title="Font +"
+        >
+          A+
+        </button>
+      </div>
+    </div>
+
+    <!-- Auto-scroll Group -->
+    <div class="toolbar-group scroll-group">
+      <button id="btn-scroll-toggle" class="btn-pill" aria-pressed="false">
+        <svg
+          class="scroll-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span id="scroll-text">Gulir</span>
+      </button>
+      <div class="speed-control">
+        <input
+          type="range"
+          id="scroll-speed-slider"
+          min="1"
+          max="10"
+          value="3"
+          aria-label="Kecepatan gulir"
+        />
+        <span id="scroll-speed-label" class="speed-label">3x</span>
+      </div>
+    </div>
+
+    <!-- PDF Export -->
+    <div class="toolbar-group toolbar-group--end">
+      <button id="btn-export-pdf" class="btn-primary" title="Unduh lembar chord sebagai PDF">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Unduh PDF
+      </button>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .song-toolbar {
+    position: sticky;
+    top: 64px;
+    z-index: 40;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(14, 15, 12, 0.08);
+    padding: var(--spacing-sm) 0;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .toolbar-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-md);
+    justify-content: space-between;
+  }
+
+  .toolbar-group {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  .toolbar-group--end {
+    margin-left: auto;
+  }
+
+  .group-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-mute);
+    margin-right: 2px;
+  }
+
+  .btn-group {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--color-canvas-soft);
+    border-radius: var(--radius-xl);
+    padding: 2px;
+  }
+
+  .btn-icon {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--spacing-sm);
+    border-radius: var(--radius-xl);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--color-ink);
+  }
+
+  .btn-icon:hover {
+    background-color: rgba(14, 15, 12, 0.05);
+  }
+
+  .key-indicator {
+    padding: 0 var(--spacing-md);
+    font-weight: 700;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    min-width: 44px;
+    text-align: center;
+  }
+
+  .btn-ghost {
+    min-height: 44px;
+    padding: 0 var(--spacing-md);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-body);
+    border-radius: var(--radius-xl);
+  }
+
+  .btn-ghost:hover {
+    background-color: var(--color-canvas-soft);
+    color: var(--color-ink);
+  }
+
+  .capo-badge {
+    background-color: var(--color-primary-pale);
+    color: var(--color-positive-deep);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+
+  .btn-pill {
+    min-height: 44px;
+    padding: 0 var(--spacing-md);
+    background-color: var(--color-canvas-soft);
+    border-radius: var(--radius-xl);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    gap: var(--spacing-xs);
+  }
+
+  .btn-pill.is-active {
+    background-color: var(--color-warning);
+    color: var(--color-warning-content);
+  }
+
+  .btn-pill:hover:not(.is-active) {
+    background-color: rgba(14, 15, 12, 0.08);
+  }
+
+  .speed-control {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    background-color: var(--color-canvas-soft);
+    border-radius: var(--radius-xl);
+    padding: 0 var(--spacing-sm);
+    height: 44px;
+  }
+
+  .speed-control input[type='range'] {
+    width: 60px;
+    accent-color: var(--color-primary);
+  }
+
+  .speed-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    min-width: 20px;
+  }
+
+  .btn-primary {
+    min-height: 44px;
+    padding: 0 var(--spacing-lg);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    border-radius: var(--radius-xl);
+    font-weight: 700;
+    font-size: 0.875rem;
+    gap: var(--spacing-xs);
+    box-shadow: 0 1px 3px rgba(14, 15, 12, 0.08);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-primary-active);
+  }
+
+  @media (max-width: 640px) {
+    .toolbar-container {
+      gap: var(--spacing-sm);
+    }
+    .group-label {
+      display: none;
+    }
+    .speed-control {
+      display: none;
+    }
+  }
+</style>
