@@ -6,6 +6,7 @@ capo: 0
 tempo: 72
 time: "4/4"
 duration: "5:53"
+youtube: "https://www.youtube.com/watch?v=9BMwcO6_hyA"
 ---
 
 [Intro]

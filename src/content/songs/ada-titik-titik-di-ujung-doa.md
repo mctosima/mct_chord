@@ -6,6 +6,7 @@ capo: 3
 tempo: 80
 time: "6/8"
 duration: "3:30"
+youtube: "https://www.youtube.com/watch?v=kE25Y8e0RUo"
 ---
 
 [Chorus]

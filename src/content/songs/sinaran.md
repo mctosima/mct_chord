@@ -6,6 +6,7 @@ capo: 0
 tempo: 114
 time: "4/4"
 duration: "5:00"
+youtube: "https://www.youtube.com/watch?v=UkYGiIzi63Y"
 ---
 
 Sheila Majid - Sinaran
