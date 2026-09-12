@@ -70,7 +70,7 @@ Bm     Bb     D      E   E/G#  G     A    x2
 D      D/C#   Bm     Bm/A      G     A
  
 [Piano run/single notes]
-(Piano) B C# D   C# D E   D E F#   E F# A  Then repeat an octave higher
+(Piano) B C# D   C# D E   D E F#   E F# A  (Then repeat an octave higher)
 G     Em    C    Asus4  A
  
 [Organ and Piano]
@@ -97,10 +97,10 @@ If I die tomorrow, I'd be all right because I believe
                  G         Em             D
 That after we're gone, the spirit carries on
  
-D     A/D    G    Em          /
-D     A/D    G    Asus4  A   /________ Play the same as in the
-D     A/D    G    Em         \         instrumental section
-D     A/D    G    Asus4  A    \
+D     A/D    G    Em          (Play the same as in the instrumental section)
+D     A/D    G    Asus4  A
+D     A/D    G    Em
+D     A/D    G    Asus4  A
  
 Then
 D     A/D    G    Em

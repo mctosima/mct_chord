@@ -4,6 +4,63 @@ import path from 'path';
 const SONGS_DIR = path.resolve('src/content/songs');
 const NOTE_REGEX = /^[A-G](#|b)?(m|min)?$/;
 
+// Cerminan src/lib/chords.ts dan src/lib/parseSheet.ts. Lint berjalan di Node
+// polos tanpa bundler, jadi aturannya disalin di sini; tests/songs.test.ts
+// memeriksa hal yang sama memakai parser aslinya.
+const CHORD_REGEX =
+  /^([A-G])(#{1,2}|b{1,2})?((?:maj|Maj|min|Min|dim|Dim|aug|Aug|sus|Sus|add|Add|alt|m|M|°|ø|Δ|\+|-|\d|[#b]\d|\(|\))*)(?:\/([A-G])(#{1,2}|b{1,2})?)?$/;
+const ANNOTATION_REGEX =
+  /^(?:\(?\d+\s*x\)?|x\s*\d+|\(\d+\)|\d+\.|n\.?c\.?|[|/\\\-–—.:%~*_·•…]+)$/i;
+
+function isChordToken(token) {
+  if (!token) return false;
+  if (CHORD_REGEX.test(token)) return true;
+  const core = token.replace(/^[(|[]+/, '').replace(/[)|\],]+$/, '');
+  return core !== token && core !== '' && CHORD_REGEX.test(core);
+}
+
+/** Gabungkan token yang membentuk satu grup kurung: "(Lower inversion)". */
+function splitTokens(line) {
+  const raw = line.trim().split(/\s+/).filter(Boolean);
+  const merged = [];
+  let i = 0;
+
+  while (i < raw.length) {
+    let depth = 0;
+    for (const ch of raw[i]) {
+      if (ch === '(') depth++;
+      else if (ch === ')') depth--;
+    }
+
+    if (depth > 0) {
+      let j = i;
+      while (depth > 0 && j + 1 < raw.length) {
+        j++;
+        for (const ch of raw[j]) {
+          if (ch === '(') depth++;
+          else if (ch === ')') depth--;
+        }
+      }
+      if (depth === 0 && j > i) {
+        merged.push(raw.slice(i, j + 1).join(' '));
+        i = j + 1;
+        continue;
+      }
+    }
+
+    merged.push(raw[i]);
+    i++;
+  }
+
+  return merged;
+}
+
+function isNonChordToken(token) {
+  if (ANNOTATION_REGEX.test(token)) return true;
+  // Catatan permainan dalam kurung, mis. "(Organ)" atau "(Drum Fill)".
+  return /^\(.*\)$/.test(token) && !isChordToken(token.slice(1, -1));
+}
+
 const STANDARD_SECTIONS = new Set([
   'intro',
   'verse',
@@ -154,6 +211,25 @@ for (const file of files) {
         warningCount++;
       }
       return;
+    }
+
+    // Baris yang jelas berisi akor tapi tercampur token asing. Satu token asing
+    // membuat seluruh baris dibaca sebagai lirik, sehingga akornya tidak ikut
+    // ditranspose. Bungkus catatan permainan dengan kurung, mis. "(Drum Fill)".
+    if (trimmed) {
+      const tokens = splitTokens(trimmed);
+      const chordTokens = tokens.filter(isChordToken);
+      const strayTokens = tokens.filter((t) => !isChordToken(t) && !isNonChordToken(t));
+
+      if (chordTokens.length >= 2 && chordTokens.length / tokens.length >= 0.4 && strayTokens.length > 0) {
+        console.error(
+          `❌ [ERROR] ${file}:${lineNum}: Baris akor memuat token tak dikenal ${JSON.stringify(
+            strayTokens
+          )} — akor di baris ini tidak akan ikut transpose`
+        );
+        errorCount++;
+        return;
+      }
     }
 
     // Check ambiguous single-word lines

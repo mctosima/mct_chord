@@ -49,9 +49,19 @@ document.addEventListener('DOMContentLoaded', () => {
     chordEls.forEach((el) => {
       const pcStr = el.dataset.pc;
       if (pcStr === undefined || pcStr === '') return;
+
+      // Pada offset 0, tampilkan ejaan asli dari markdown supaya chart tidak
+      // berubah sendiri (mis. "Bb" jadi "A#") hanya karena halaman dimuat.
+      if (currentOffset === 0 && el.dataset.raw) {
+        el.textContent = el.dataset.raw;
+        return;
+      }
+
       const pc = parseInt(pcStr, 10);
       const suffix = el.dataset.suffix || '';
       const bassPcStr = el.dataset.bassPc;
+      const pre = el.dataset.pre || '';
+      const post = el.dataset.post || '';
 
       const newRoot = transposeName(pc + currentOffset, targetKey);
       let newChord = `${newRoot}${suffix}`;
@@ -60,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const newBass = transposeName(bassPc + currentOffset, targetKey);
         newChord += `/${newBass}`;
       }
-      el.textContent = newChord;
+      el.textContent = `${pre}${newChord}${post}`;
     });
 
     // Sync to URL query param

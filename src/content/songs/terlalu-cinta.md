@@ -1,12 +1,12 @@
 ---
 title: Terlalu Cinta
 artist: Rossa
-key: "B"
+key: "Ab"
 capo: 1
 tempo: 68
 time: "4/4"
 duration: "4:00"
-youtube: "https://www.youtube.com/watch?v=i3CYY6MSHIY"
+youtube: "https://www.youtube.com/watch?v=5Lc8O74_NXQ&list=RD5Lc8O74_NXQ&start_radio=1"
 ---
 
 [Intro]
@@ -79,7 +79,7 @@ C . C/B . | Gm/Bb . A . | Fm/Ab . C/G . | C . . . |
 F . C/E . | Cm/Eb . D . | Gm . C . | F . . Eb |
 
 [Pre Chorus]
-Db      C   Fm    Bbm           Eb       Drum Fill  Eb Cm
+Db      C   Fm    Bbm           Eb       (Drum Fill)  Eb Cm
 Mengapa semua ini terjadi kepadaku hu ...
 
 [Chorus]

@@ -11,6 +11,23 @@ describe('parseSheet.ts', () => {
       expect(isChordLine('G | D | Em | C')).toBe(true);
     });
 
+    it('accepts beat dots, bar lines and glued bar lines', () => {
+      expect(isChordLine('Ab . Fm .  | Db . . Ab/C | Bbm . Eb . | Absus4 . . . |')).toBe(true);
+      expect(isChordLine('Ab . Fm .  | Db . Eb . | Ab . . . |C')).toBe(true);
+      expect(isChordLine('D     A/D    G    Em   /________')).toBe(true);
+    });
+
+    it('accepts parenthesised chords and performance notes', () => {
+      expect(isChordLine('(E)    B')).toBe(true);
+      expect(isChordLine('G         A     (Organ)  D     C/D')).toBe(true);
+      expect(isChordLine('D                      D (Lower inversion)')).toBe(true);
+      expect(isChordLine('Db  C   Fm    Bbm   Eb  (Drum Fill)  Eb Cm')).toBe(true);
+    });
+
+    it('accepts capitalised suffixes', () => {
+      expect(isChordLine('BbMaj7        Dm7')).toBe(true);
+    });
+
     it('rejects mixed chord+word lines', () => {
       expect(isChordLine('Hello G D')).toBe(false);
       expect(isChordLine('G and D')).toBe(false);
@@ -19,6 +36,36 @@ describe('parseSheet.ts', () => {
       expect(isChordLine('[Verse 1]')).toBe(false);
       expect(isChordLine('')).toBe(false);
       expect(isChordLine('| (2x)')).toBe(false); // Only annotations, no chords
+      expect(isChordLine('. . . |')).toBe(false); // Only beat markers, no chords
+      expect(isChordLine('D     A/D    G    Em   Play the same as before')).toBe(false);
+      expect(isChordLine('Hey Jude (na na na)')).toBe(false);
+    });
+  });
+
+  describe('chord decorations', () => {
+    it('keeps decorations out of the chord but remembers them', () => {
+      const sections = parseSheet('[Outro]\n(E)    B\n');
+      const pairs = sections[0].lines[0].pairs.filter((p) => p.chord);
+      expect(pairs[0].chord?.raw).toBe('E');
+      expect(pairs[0].pre).toBe('(');
+      expect(pairs[0].post).toBe(')');
+      expect(pairs[1].chord?.raw).toBe('B');
+      expect(pairs[1].pre).toBe('');
+    });
+
+    it('treats a multi-word parenthesised note as a single annotation', () => {
+      const sections = parseSheet('[Verse]\nD                      D (Lower inversion)\nSafe in the light\n');
+      const line = sections[0].lines[0];
+      expect(line.type).toBe('pairs');
+      const annotations = line.pairs.filter((p) => p.annotation).map((p) => p.annotation);
+      expect(annotations).toEqual(['(Lower inversion)']);
+      expect(line.pairs.filter((p) => p.chord).length).toBe(2);
+    });
+
+    it('binds every chord of a dotted bar-line intro', () => {
+      const sections = parseSheet('[Intro]\nAb . Fm .  | Db . . Ab/C |\n');
+      const chords = sections[0].lines[0].pairs.filter((p) => p.chord).map((p) => p.chord?.raw);
+      expect(chords).toEqual(['Ab', 'Fm', 'Db', 'Ab/C']);
     });
   });
 

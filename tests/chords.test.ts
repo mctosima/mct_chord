@@ -36,6 +36,15 @@ describe('chords.ts', () => {
       expect(isChordToken('Am7/G')).toBe(true);
     });
 
+    it('accepts capitalised suffix spellings found in real charts', () => {
+      expect(isChordToken('BbMaj7')).toBe(true);
+      expect(isChordToken('CMaj9')).toBe(true);
+      expect(isChordToken('AMin7')).toBe(true);
+      expect(isChordToken('GSus4')).toBe(true);
+      expect(isChordToken('DAdd9')).toBe(true);
+      expect(isChordToken('Em7-5')).toBe(true);
+    });
+
     it('rejects non-chord tokens', () => {
       expect(isChordToken('Hello')).toBe(false);
       expect(isChordToken('Bad')).toBe(false);
@@ -121,6 +130,11 @@ describe('chords.ts', () => {
     it('handles slash chords: D/F# +2 in key E -> E/G#', () => {
       const targetKey = 'E';
       expect(transposeChord('D/F#', 2, targetKey)).toBe('E/G#');
+    });
+
+    it('preserves capitalised suffixes', () => {
+      expect(transposeChord('BbMaj7', 2, 'C')).toBe('CMaj7');
+      expect(transposeChord('Em7-5', 1, 'F')).toBe('Fm7-5');
     });
 
     it('preserves complex suffixes: Cmaj7, F#m7b5, Asus4, Bb13, C°', () => {

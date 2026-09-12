@@ -65,8 +65,11 @@ const MINOR_KEY_NAMES = [
   'Bm',
 ];
 
+// Suffix vocabulary. Word-forms are listed before the single-letter forms so the
+// alternation prefers "Maj" over "M", and both letter cases are accepted because
+// charts in the wild mix "Cmaj7" and "CMaj7".
 export const CHORD_REGEX =
-  /^([A-G])(#{1,2}|b{1,2})?((?:maj|min|dim|aug|sus|add|alt|m|M|°|ø|Δ|\+|-|\d|[#b]\d|\(|\))*)(?:\/([A-G])(#{1,2}|b{1,2})?)?$/;
+  /^([A-G])(#{1,2}|b{1,2})?((?:maj|Maj|min|Min|dim|Dim|aug|Aug|sus|Sus|add|Add|alt|m|M|°|ø|Δ|\+|-|\d|[#b]\d|\(|\))*)(?:\/([A-G])(#{1,2}|b{1,2})?)?$/;
 
 export function noteToPc(root: string, accidental: string = ''): number {
   const base = ROOT_TO_PC[root.toUpperCase()];
