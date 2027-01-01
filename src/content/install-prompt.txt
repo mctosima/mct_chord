@@ -1,0 +1,13 @@
+Bantu saya memasang situs chord lagu milik saya sendiri dari https://github.com/mctosima/mct_chord, sampai tayang di GitHub Pages. Saya bukan orang teknis: kerjakan sendiri semua yang bisa, dan jelaskan singkat bila perlu tindakan saya.
+
+1. Baca README repositori itu dulu. Lalu tanyakan kepada saya: nama situs, nama repositori (huruf kecil, tanpa spasi), dan apakah lagu contoh dipertahankan atau dihapus.
+2. Periksa git, Node.js 22.12 atau lebih baru, dan GitHub CLI (gh). Bila ada yang kurang, minta izin saya lalu pasang. Bila gh belum login, jalankan "gh auth login" dan pandu saya menyelesaikannya di browser.
+3. Clone repositorinya ke folder baru dengan nama pilihan saya, lalu ganti nama remote "origin" menjadi "upstream".
+4. Ubah src/site.config.ts: isi name, logoBadge, dan logoText sesuai nama situs saya, lalu set home ke 'songs'. Alamat situs terbaca otomatis, jadi astro.config.mjs tidak perlu diubah.
+5. Bila saya memilih menghapus lagu contoh, hapus file di src/content/songs kecuali _TEMPLATE.md, lalu buat satu lagu pertama bersama saya memakai template itu.
+6. Jalankan npm ci, npm run lint:songs, npm test, dan npm run build. Perbaiki bila ada yang gagal. Tampilkan hasilnya di komputer saya dengan npm run dev.
+7. Setelah saya setuju, commit, buat repositori publik di akun saya dengan gh, jadikan "origin", lalu push branch main.
+8. Aktifkan GitHub Pages dengan sumber GitHub Actions: gh api -X POST repos/PEMILIK/REPO/pages -f build_type=workflow. Setelah itu jalankan workflow deploy.yml dan tunggu sampai berhasil.
+9. Buka situsnya, pastikan daftar lagu dan satu halaman lagu tampil, lalu beri saya alamatnya dan cara menambah lagu berikutnya.
+
+Jangan menimpa repositori yang sudah ada, dan jangan memakai layanan berbayar.

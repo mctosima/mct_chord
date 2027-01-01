@@ -1,7 +1,8 @@
 {
   "name": "mct_chord",
   "version": "1.0.0",
-  "description": "",
+  "description": "Situs chord lagu statis: transpose, gulir otomatis, video YouTube, dan unduh PDF.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "astro dev",

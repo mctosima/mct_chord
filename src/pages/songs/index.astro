@@ -1,0 +1,124 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SongCard from '../../components/SongCard.astro';
+import SongFilter from '../../components/SongFilter.astro';
+
+const songs = await getCollection('songs');
+
+// Sort alphabetically by default
+const sortedSongs = songs.sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+// Extract unique available keys
+const availableKeys = Array.from(new Set(songs.map((s) => s.data.key))).sort();
+---
+
+<Base title="Daftar Lagu" description="Cari chord lagu menurut judul, artis, atau nada dasar, lalu transpose dan unduh PDF-nya.">
+  <div class="home-page">
+    <div class="hero-band">
+      <div class="container hero-container">
+        <h1 class="hero-title">Daftar Lagu</h1>
+        <p class="hero-subtitle">
+          Pilih lagu, lalu sesuaikan nadanya dengan suara Anda.
+        </p>
+      </div>
+    </div>
+
+    <div class="container content-container">
+      <SongFilter availableKeys={availableKeys} totalSongs={sortedSongs.length} />
+
+      <ul id="song-list" class="song-list">
+        {sortedSongs.map((song) => {
+          const slug = song.id.replace(/\.md$/, '');
+          return (
+            <SongCard
+              title={song.data.title}
+              artist={song.data.artist}
+              originalKey={song.data.key}
+              capo={song.data.capo}
+              tempo={song.data.tempo}
+              slug={slug}
+            />
+          );
+        })}
+      </ul>
+
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <div class="empty-card">
+          <p class="empty-title">Tidak ada lagu yang cocok</p>
+          <p class="empty-desc">Coba gunakan kata kunci pencarian lain atau ganti filter nada dasar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../scripts/song-filter.ts"></script>
+</Base>
+
+<style>
+  .home-page {
+    padding-bottom: var(--spacing-3xl);
+  }
+
+  .hero-band {
+    background-color: var(--color-canvas);
+    border-bottom: 1px solid rgba(14, 15, 12, 0.08);
+    padding: var(--spacing-2xl) 0;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .hero-container {
+    max-width: 1000px;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1.08;
+    color: var(--color-ink);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .hero-subtitle {
+    font-size: 1.125rem;
+    color: var(--color-body);
+    line-height: 1.5;
+  }
+
+  .content-container {
+    max-width: 1000px;
+  }
+
+  .song-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: 0;
+    margin: 0;
+  }
+
+  .empty-state {
+    padding: var(--spacing-2xl) 0;
+    text-align: center;
+  }
+
+  .empty-card {
+    background-color: var(--color-canvas);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-3xl) var(--spacing-xl);
+    border: 1px dashed rgba(14, 15, 12, 0.15);
+  }
+
+  .empty-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .empty-desc {
+    color: var(--color-mute);
+    font-size: 0.95rem;
+  }
+</style>

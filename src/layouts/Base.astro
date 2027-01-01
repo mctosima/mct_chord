@@ -1,13 +1,20 @@
 ---
 import '../styles/global.css';
 import { href } from '../lib/paths';
+import { repoUrl } from '../lib/site';
+import { SITE } from '../site.config';
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const { title = 'MCT Chord', description = 'Situs penampil chord lagu statis' } = Astro.props;
+const { title = SITE.name, description = 'Situs chord lagu yang bisa ditranspose, digulir otomatis, dan diunduh sebagai PDF.' } = Astro.props;
+const fullTitle = title.startsWith(SITE.name) ? title : `${title} — ${SITE.name}`;
+const showLanding = SITE.home === 'landing';
+const repo = repoUrl(process.env.GITHUB_REPOSITORY);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(href('/og.png'), Astro.site).href;
 ---
 
 <!doctype html>
@@ -15,8 +22,25 @@ const { title = 'MCT Chord', description = 'Situs penampil chord lagu statis' } 
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title === 'MCT Chord' ? title : `${title} — MCT Chord`}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {showLanding && (
+      <>
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Halaman depan MCT Chord dengan contoh transpose" />
+      </>
+    )}
+    <meta name="twitter:card" content={showLanding ? 'summary_large_image' : 'summary'} />
     <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,22 +51,33 @@ const { title = 'MCT Chord', description = 'Situs penampil chord lagu statis' } 
     <slot name="head" />
   </head>
   <body>
+    <a href="#konten" class="skip-link">Lewati ke konten</a>
     <header class="site-header">
       <div class="container header-container">
         <a href={href('/')} class="logo">
-          <span class="logo-badge">MCT</span>
-          <span class="logo-text">Chord</span>
+          <span class="logo-badge">{SITE.logoBadge}</span>
+          <span class="logo-text">{SITE.logoText}</span>
         </a>
+        <nav class="site-nav" aria-label="Navigasi utama">
+          {showLanding && <a href={href('/#fitur')} class="nav-extra">Fitur</a>}
+          {showLanding && <a href={href('/#pasang')}>Pasang</a>}
+          <a href={href('/songs/')}>Daftar Lagu</a>
+          <a href={repo} class="nav-extra">GitHub</a>
+        </nav>
       </div>
     </header>
 
-    <main class="site-main">
+    <main id="konten" class="site-main" tabindex="-1">
       <slot />
     </main>
 
     <footer class="site-footer">
       <div class="container footer-container">
-        <p>MCT Chord — Penampil chord statis & git-native</p>
+        <p>{SITE.name}, situs chord berbasis file Markdown.</p>
+        <nav class="footer-nav" aria-label="Navigasi kaki">
+          <a href={href('/songs/')}>Daftar Lagu</a>
+          <a href={repo}>Kode sumber</a>
+        </nav>
       </div>
     </footer>
   </body>
@@ -101,7 +136,65 @@ const { title = 'MCT Chord', description = 'Situs penampil chord lagu statis' } 
   }
 
   .footer-container {
-    text-align: center;
-    opacity: 0.8;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+  }
+
+  .site-nav,
+  .footer-nav {
+    display: flex;
+    gap: var(--spacing-xl);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .site-nav a,
+  .footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .site-nav a:hover,
+  .footer-nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .site-main:focus {
+    outline: none;
+  }
+
+  .site-footer :focus-visible {
+    outline-color: var(--color-primary);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: var(--spacing-lg);
+    top: var(--spacing-sm);
+    z-index: 60;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-ink);
+    color: var(--color-canvas);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  @media (max-width: 480px) {
+    .nav-extra {
+      display: none !important;
+    }
+
+    .site-nav {
+      gap: var(--spacing-lg);
+    }
   }
 </style>

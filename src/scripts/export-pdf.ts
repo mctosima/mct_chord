@@ -1,3 +1,5 @@
+import { SITE } from '../site.config';
+
 export interface PdfSongMeta {
   title: string;
   artist: string;
@@ -73,7 +75,7 @@ export async function exportPdf(meta: PdfSongMeta): Promise<void> {
     doc.setFont('Helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(134, 134, 133);
-    const footerText = `MCT Chord  •  Halaman ${page}`;
+    const footerText = `${SITE.name}  •  Halaman ${page}`;
     doc.text(footerText, pageWidth / 2, pageHeight - 8, { align: 'center' });
   }
 

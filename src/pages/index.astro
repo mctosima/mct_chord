@@ -1,136 +1,652 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import SongCard from '../components/SongCard.astro';
-import SongFilter from '../components/SongFilter.astro';
+import SongSheet from '../components/SongSheet.astro';
+import { parseSheet } from '../lib/parseSheet';
+import { transposeChord, transposeKey } from '../lib/chords';
+import { href } from '../lib/paths';
+import { UPSTREAM, repoUrl } from '../lib/site';
+import { SITE } from '../site.config';
+import installPrompt from '../content/install-prompt.txt?raw';
+import { DEMO_BODY, DEMO_KEY, DEMO_TITLE } from '../content/demo-sheet';
+import shotPhone from '../assets/screenshots/ponsel.webp';
+import shotVideo from '../assets/screenshots/video-apung.webp';
+import shotPdf from '../assets/screenshots/pdf.webp';
 
-const songs = await getCollection('songs');
+if (SITE.home === 'songs') return Astro.redirect(href('/songs/'));
 
-// Sort alphabetically by default
-const sortedSongs = songs.sort((a, b) => a.data.title.localeCompare(b.data.title));
+const REPO = repoUrl(UPSTREAM);
+const songs = (await getCollection('songs')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title)
+);
 
-// Extract unique available keys
-const availableKeys = Array.from(new Set(songs.map((s) => s.data.key))).sort();
+// Dihitung dengan mesin transpose yang sama dengan halaman lagu.
+const examples = ['Bb/F', 'Gm7', 'C7sus4', 'Fmaj7'].map((chord) => ({
+  chord,
+  results: [2, -1, -3].map((n) => transposeChord(chord, n, transposeKey('F', n))),
+}));
+const exampleKeys = [2, -1, -3].map((n) => transposeKey('F', n));
+
+const markdown = `---
+title: ${DEMO_TITLE}
+artist: Nama Anda
+key: "${DEMO_KEY}"
 ---
 
-<Base title="MCT Chord — Daftar Chord Lagu" description="Kumpulan chord lagu statis, responsif, dan mudah dibaca">
-  <div class="home-page">
-    <div class="hero-band">
-      <div class="container hero-container">
-        <span class="hero-badge">Koleksi Terbuka</span>
-        <h1 class="hero-title">Koleksi Chord Lagu</h1>
-        <p class="hero-subtitle">
-          Situs penampil chord statis. Putar, transpose, sesuaikan ukuran teks, dan unduh PDF dengan cepat.
-        </p>
-      </div>
-    </div>
+${DEMO_BODY}`;
+---
 
-    <div class="container content-container">
-      <SongFilter availableKeys={availableKeys} totalSongs={sortedSongs.length} />
+<Base
+  title="MCT Chord: pasang situs chord milik Anda sendiri"
+  description="Situs chord yang bisa Anda pasang gratis di GitHub Pages: transpose, gulir otomatis, video YouTube, dan unduh PDF."
+>
+  <div class="landing">
+    <section class="hero">
+      <div class="wide hero-grid">
+        <div>
+          <h1>Situs chord milik Anda sendiri</h1>
+          <p class="lead">
+            Pasang gratis di GitHub Pages, isi dengan lagu Anda, lalu ubah nadanya dengan sekali ketuk.
+          </p>
+          <div class="actions">
+            <a class="btn btn-main" href="#pasang">Pasang punya Anda</a>
+            <a class="btn btn-outline" href={href('/songs/')}>Lihat demo</a>
+          </div>
+        </div>
 
-      <ul id="song-list" class="song-list">
-        {sortedSongs.map((song) => {
-          const slug = song.id.replace(/\.md$/, '');
-          return (
-            <SongCard
-              title={song.data.title}
-              artist={song.data.artist}
-              originalKey={song.data.key}
-              capo={song.data.capo}
-              tempo={song.data.tempo}
-              slug={slug}
-            />
-          );
-        })}
-      </ul>
-
-      <div id="empty-state" class="empty-state" style="display: none;">
-        <div class="empty-card">
-          <p class="empty-title">Tidak ada lagu yang cocok</p>
-          <p class="empty-desc">Coba gunakan kata kunci pencarian lain atau ganti filter nada dasar.</p>
+        <div class="demo" role="group" aria-label="Contoh transpose">
+          <div class="demo-bar">
+            <p class="demo-title">Ubah nada</p>
+            <div class="stepper">
+              <button id="demo-down" type="button" aria-label="Turunkan nada setengah">−</button>
+              <span id="demo-key" aria-live="polite">{DEMO_KEY}</span>
+              <button id="demo-up" type="button" aria-label="Naikkan nada setengah">+</button>
+            </div>
+            <button id="demo-reset" class="demo-reset" type="button" disabled>Nada asal</button>
+          </div>
+          <SongSheet sections={parseSheet(DEMO_BODY)} originalKey={DEMO_KEY} title={DEMO_TITLE} />
         </div>
       </div>
-    </div>
+    </section>
+
+    <section id="fitur" class="band">
+      <div class="wide split">
+        <div class="copy">
+          <h2>Tangan tetap di gitar</h2>
+          <p>
+            Tekan Gulir dan lembar chord berjalan sendiri. Geser layar untuk berhenti. Selama
+            bergulir, layar dijaga tetap menyala di browser yang mendukungnya.
+          </p>
+          <p>
+            Huruf bisa dibesarkan sampai 28&nbsp;px supaya terbaca dari jauh. Ukuran pilihan Anda
+            diingat untuk lagu berikutnya.
+          </p>
+        </div>
+        <Image
+          class="phone"
+          src={shotPhone}
+          width={600}
+          alt="Halaman lagu di ponsel saat gulir otomatis berjalan, dengan tombol Jeda berwarna kuning"
+        />
+      </div>
+    </section>
+
+    <section class="sage">
+      <div class="wide">
+        <div class="copy copy-wide">
+          <h2>Dengar lagunya sambil membaca chord</h2>
+          <p>
+            Tekan Apungkan dan video YouTube pindah ke pojok layar, sementara lembar chord tetap
+            bisa digulir dan ditranspose.
+          </p>
+        </div>
+        <Image
+          class="shot"
+          src={shotVideo}
+          width={1600}
+          alt="Lembar chord di layar lebar dengan pemutar video YouTube kecil mengapung di pojok kanan bawah"
+        />
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wide split split-reverse">
+        <Image
+          class="paper"
+          src={shotPdf}
+          width={900}
+          alt="Hasil unduhan PDF ukuran A4 berisi chord yang sudah ditranspose"
+        />
+        <div class="copy">
+          <h2>Cetak dalam nada yang sudah dipilih</h2>
+          <p>
+            Unduh PDF memakai nada yang sedang tampil, bukan nada aslinya. Ukurannya A4, siap
+            dibagikan ke teman satu band.
+          </p>
+          <p>
+            Lebih suka kirim tautan? Nada pilihan ikut tersimpan di alamat halaman, jadi penerima
+            langsung melihat nada yang sama.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sage">
+      <div class="wide split">
+        <div class="copy">
+          <h2>Akor rumit ikut pindah dengan benar</h2>
+          <p>
+            Nada bas, sus, dan maj7 ikut berubah. Tanda kres atau mol dipilih sesuai nada dasar yang
+            baru, dan akor setiap lagu diuji di semua nada sebelum situs terbit.
+          </p>
+        </div>
+        <div class="table-card" role="region" aria-label="Tabel contoh transpose" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Nada F</th>
+                {exampleKeys.map((k) => <th scope="col">Nada {k}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {examples.map((row) => (
+                <tr>
+                  <th scope="row">{row.chord}</th>
+                  {row.results.map((r) => <td>{r}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wide">
+        <h2>Coba {songs.length} lagu di demo</h2>
+        <ul class="songs">
+          {songs.map((song) => (
+            <li>
+              <a href={href(`/songs/${song.id.replace(/\.md$/, '')}/`)}>
+                <span class="song-name">{song.data.title}</span>
+                <span class="song-by">{song.data.artist}</span>
+                <span class="song-key">{song.data.key}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="btn btn-outline" href={href('/songs/')}>Cari menurut judul, artis, atau nada</a>
+      </div>
+    </section>
+
+    <section class="sage">
+      <div class="wide split">
+        <div class="copy">
+          <h2>Satu lagu, satu file teks</h2>
+          <p>
+            Tulis akor di atas lirik seperti biasa. File di samping inilah yang menghasilkan lembar
+            contoh di awal halaman.
+          </p>
+          <p>
+            Simpan di folder <code>src/content/songs</code>. Setelah perubahan masuk ke GitHub, lagu
+            diperiksa dan situs Anda diperbarui otomatis.
+          </p>
+        </div>
+        <pre class="code" tabindex="0" aria-label="Contoh isi file lagu"><code>{markdown}</code></pre>
+      </div>
+    </section>
+
+    <section id="pasang" class="band">
+      <div class="wide">
+        <div class="copy copy-wide">
+          <h2>Pasang punya Anda</h2>
+          <p>
+            Anda perlu akun GitHub gratis. Situsnya tayang di alamat Anda sendiri, dengan nama dan
+            lagu pilihan Anda.
+          </p>
+        </div>
+        <div class="split split-top">
+          <div class="install">
+            <h3>Dibantu AI</h3>
+            <p>
+              Salin perintah ini ke asisten AI yang bisa menjalankan perintah di komputer, misalnya
+              Claude Code, Codex, atau Cursor.
+            </p>
+            <pre class="code prompt" tabindex="0" aria-label="Perintah untuk asisten AI"><code id="install-prompt">{installPrompt.trim()}</code></pre>
+            <button id="copy-prompt" class="btn btn-main" type="button">Salin perintah</button>
+            <p id="copy-status" class="copy-status" role="status"></p>
+          </div>
+          <div class="install">
+            <h3>Pasang sendiri lewat browser</h3>
+            <p>Tidak perlu terminal atau memasang program.</p>
+            <ol class="steps">
+              <li><a href={`${REPO}/fork`}>Fork repositorinya</a> dan beri nama. Nama itu menjadi alamat situs Anda.</li>
+              <li>Di fork Anda, buka tab <strong>Actions</strong> dan aktifkan workflow.</li>
+              <li>Buka <strong>Settings → Pages</strong>, pilih <strong>GitHub Actions</strong> sebagai sumber.</li>
+              <li>Ubah nama situs di <code>src/site.config.ts</code> dan simpan ke <code>main</code>. Situs Anda mulai dibuat.</li>
+              <li>Alamatnya muncul di <strong>Settings → Pages</strong> setelah selesai.</li>
+            </ol>
+            <a class="btn btn-outline" href={`${REPO}#pasang-punya-anda`}>Baca panduan lengkap</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sage">
+      <div class="wide faq">
+        <h2>Pertanyaan umum</h2>
+        <div>
+          <details>
+            <summary>Apakah harus membayar?</summary>
+            <p>Tidak. Kodenya terbuka dengan lisensi MIT, dan GitHub Pages gratis untuk repositori publik. Pengunjung situs Anda tidak perlu akun.</p>
+          </details>
+          <details>
+            <summary>Apakah perlu server atau database?</summary>
+            <p>Tidak. Semua lagu adalah file teks di repositori Anda. Ukuran huruf dan kecepatan gulir disimpan di browser masing-masing pengunjung.</p>
+          </details>
+          <details>
+            <summary>Apakah bisa dipakai tanpa internet?</summary>
+            <p>Halamannya belum bisa dibuka tanpa internet. Unduh PDF-nya dulu bila tempat latihan tidak punya sinyal.</p>
+          </details>
+          <details>
+            <summary>Apakah lagu di demo boleh saya pakai?</summary>
+            <p>Lisensi MIT hanya berlaku untuk kode. Hak cipta lagu dan lirik tetap milik pencipta dan penerbitnya, jadi pastikan Anda berhak menayangkan lagu di situs Anda.</p>
+          </details>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <script src="../scripts/song-filter.ts"></script>
+  <script src="../scripts/landing-demo.ts"></script>
+  <script src="../scripts/copy-prompt.ts"></script>
 </Base>
 
 <style>
-  .home-page {
-    padding-bottom: var(--spacing-3xl);
-  }
-
-  .hero-band {
-    background-color: var(--color-canvas);
-    border-bottom: 1px solid rgba(14, 15, 12, 0.08);
-    padding: var(--spacing-2xl) 0;
-    margin-bottom: var(--spacing-xl);
-  }
-
-  .hero-container {
-    max-width: 800px;
-  }
-
-  .hero-badge {
-    display: inline-block;
-    background-color: var(--color-primary-pale);
-    color: var(--color-positive-deep);
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: var(--radius-pill);
-    margin-bottom: var(--spacing-sm);
-  }
-
-  .hero-title {
-    font-size: clamp(2rem, 5vw, 3.25rem);
-    font-weight: 900;
-    letter-spacing: -1.5px;
-    line-height: 1.08;
-    color: var(--color-ink);
-    margin-bottom: var(--spacing-sm);
-  }
-
-  .hero-subtitle {
-    font-size: 1.125rem;
-    color: var(--color-body);
-    line-height: 1.5;
-  }
-
-  .content-container {
+  .wide {
+    width: 100%;
     max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
   }
 
-  .song-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
-    padding: 0;
-    margin: 0;
+  section {
+    padding: calc(var(--spacing-3xl) * 1.5) 0;
+    scroll-margin-top: 64px;
   }
 
-  .empty-state {
-    padding: var(--spacing-2xl) 0;
-    text-align: center;
-  }
-
-  .empty-card {
+  .band {
     background-color: var(--color-canvas);
-    border-radius: var(--radius-xl);
-    padding: var(--spacing-3xl) var(--spacing-xl);
-    border: 1px dashed rgba(14, 15, 12, 0.15);
   }
 
-  .empty-title {
+  h1,
+  h2 {
+    font-weight: 900;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1.1;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  .hero {
+    padding: var(--spacing-3xl) 0 calc(var(--spacing-3xl) * 1.5);
+  }
+
+  .hero-grid,
+  .split {
+    display: grid;
+    gap: var(--spacing-3xl);
+    align-items: center;
+  }
+
+  .hero-grid > *,
+  .split > * {
+    min-width: 0;
+  }
+
+  .lead {
+    margin-top: var(--spacing-xl);
+    font-size: 1.25rem;
+    color: var(--color-body);
+  }
+
+  .copy p {
+    max-width: 60ch;
+    color: var(--color-body);
+    font-size: 1.125rem;
+  }
+
+  .copy p + p {
+    margin-top: var(--spacing-lg);
+  }
+
+  .copy-wide {
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-2xl);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .btn-main {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .btn-main:hover {
+    background-color: var(--color-primary-active);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--color-ink);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--color-ink);
+    color: var(--color-canvas);
+  }
+
+  /* Contoh interaktif */
+  .demo {
+    background-color: var(--color-canvas);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+
+  .demo-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg) var(--spacing-xl) 0;
+  }
+
+  .demo-title {
+    font-weight: 600;
+    margin-right: auto;
+  }
+
+  .stepper {
+    display: flex;
+    align-items: center;
+    border-radius: var(--radius-xl);
+    background-color: var(--color-canvas-soft);
+  }
+
+  .stepper button {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-xl);
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--color-ink);
-    margin-bottom: var(--spacing-xs);
   }
 
-  .empty-desc {
-    color: var(--color-mute);
-    font-size: 0.95rem;
+  .stepper button:hover {
+    background-color: var(--color-primary);
+  }
+
+  .stepper span {
+    min-width: 32px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .demo-reset {
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .demo-reset:disabled {
+    color: var(--color-body);
+    cursor: default;
+  }
+
+  .demo :global(.sheet-card) {
+    border: 0;
+    box-shadow: none;
+    padding: var(--spacing-xl);
+  }
+
+  /* Gambar */
+  .landing img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .shot,
+  .phone,
+  .paper {
+    border: 1px solid rgba(14, 15, 12, 0.15);
+    border-radius: var(--radius-xl);
+  }
+
+  .phone {
+    width: 300px;
+    justify-self: center;
+  }
+
+  .paper {
+    width: 440px;
+    border-radius: var(--radius-sm);
+    justify-self: center;
+  }
+
+  /* Tabel transpose */
+  .table-card {
+    overflow-x: auto;
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-canvas);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) 0;
+    white-space: nowrap;
+  }
+
+  thead th {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-body);
+  }
+
+  tbody tr {
+    border-top: 1px solid var(--color-canvas-soft);
+    font-family: var(--font-mono);
+  }
+
+  /* Daftar lagu */
+  .songs {
+    list-style: none;
+    margin-bottom: var(--spacing-2xl);
+    column-gap: var(--spacing-3xl);
+  }
+
+  .songs li {
+    break-inside: avoid;
+  }
+
+  .songs a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: var(--spacing-lg);
+    align-items: center;
+    padding: var(--spacing-md) 0;
+  }
+
+  .songs a:hover .song-name {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .song-name {
+    font-weight: 600;
+  }
+
+  .song-by {
+    grid-row: 2;
+    font-size: 0.875rem;
+    color: var(--color-body);
+  }
+
+  .song-key {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--color-ink-deep);
+  }
+
+  /* Buat sendiri */
+  .steps {
+    margin-top: var(--spacing-xl);
+    padding-left: var(--spacing-xl);
+  }
+
+  .steps li {
+    padding: var(--spacing-xs) 0 var(--spacing-xs) var(--spacing-xs);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+
+  .code {
+    overflow-x: auto;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-ink);
+    color: var(--color-canvas-soft);
+    line-height: 1.6;
+  }
+
+  /* Pemasangan */
+  .install h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .install > p {
+    color: var(--color-body);
+  }
+
+  .install .steps {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .install .steps a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prompt {
+    max-height: 320px;
+    overflow-y: auto;
+    margin: var(--spacing-xl) 0;
+    white-space: pre-wrap;
+    font-size: 0.875rem;
+  }
+
+  .install .copy-status {
+    min-height: 24px;
+    margin-top: var(--spacing-sm);
+  }
+
+  /* Tanya jawab */
+  .faq details {
+    border-bottom: 1px solid rgba(14, 15, 12, 0.15);
+  }
+
+  .faq summary {
+    padding: var(--spacing-lg) 0;
+    font-weight: 600;
+    font-size: 1.125rem;
+    cursor: pointer;
+  }
+
+  .faq details p {
+    max-width: 65ch;
+    padding-bottom: var(--spacing-xl);
+    color: var(--color-body);
+  }
+
+  .faq a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (min-width: 640px) {
+    .songs {
+      columns: 2;
+    }
+  }
+
+  @media (min-width: 860px) {
+    .hero-grid,
+    .split {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .split-top {
+      align-items: start;
+    }
+
+    .hero {
+      padding-top: calc(var(--spacing-3xl) * 1.5);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .demo-bar {
+      padding: var(--spacing-lg) var(--spacing-lg) 0;
+    }
+
+    .demo :global(.sheet-card) {
+      padding: var(--spacing-lg);
+    }
+
+    .demo :global(.sheet-container) {
+      font-size: 14px;
+    }
   }
 </style>

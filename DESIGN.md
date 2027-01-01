@@ -542,3 +542,11 @@ The brand uses surface contrast (`{colors.canvas-soft}` background vs `{colors.c
 - Don't render CTAs as sharp rectangles. The 24 px pill geometry is non-negotiable.
 - Don't pair the green CTA with a green background. The brand always sits Wise green on neutral surfaces (sage / white / ink).
 - Don't replace Wise Sans with a generic geometric sans for hero typography — the proprietary face IS the brand's voice.
+
+## Penerapan di MCT Chord
+
+- Acuan di atas dipakai untuk ukuran, warna, dan radius saja. Logo dan font Wise tidak dipakai; judul memakai Inter 900.
+- `/` adalah landing page: pita sage dan putih bergantian, lebar isi 1000px, satu contoh transpose interaktif sebagai komponen utama.
+- `/songs/` adalah daftar lagu, `/songs/<slug>/` halaman lagu.
+- Hijau `primary` hanya untuk aksi utama. Tidak ada gradasi atau animasi hiasan.
+- Screenshot ada di `src/assets/screenshots`, dipakai bersama oleh landing page dan README.
